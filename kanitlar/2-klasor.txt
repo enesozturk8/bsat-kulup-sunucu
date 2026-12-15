@@ -1,0 +1,2 @@
+drwxrwxr-x 2 enes kulup 4096 Dec 15 17:08 /srv/kulup
+kulup:x:1001:enes
