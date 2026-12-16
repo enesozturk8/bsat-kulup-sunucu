@@ -1,0 +1,10 @@
+Dec 15 17:43:32 enes systemd[1]: nginx.service: Deactivated successfully.
+Dec 15 17:43:32 enes systemd[1]: Stopped nginx.service - A high performance web server and a reverse proxy server.
+-- Boot 95deeca4a2fa4261b4ee373349d594c5 --
+Dec 17 01:14:03 enes systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+Dec 17 01:14:03 enes systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.
+::1 - - [17/Dec/2026:01:27:44 +0300] "GET / HTTP/1.1" 304 0 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+::1 - - [17/Dec/2026:01:44:28 +0300] "HEAD / HTTP/1.1" 200 0 "-" "curl/8.18.0"
+::1 - - [17/Dec/2026:01:44:57 +0300] "GET / HTTP/1.1" 200 276 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+::1 - - [17/Dec/2026:01:46:03 +0300] "GET / HTTP/1.1" 200 304 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+::1 - - [17/Dec/2026:01:46:05 +0300] "GET / HTTP/1.1" 304 0 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"

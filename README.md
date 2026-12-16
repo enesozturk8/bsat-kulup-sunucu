@@ -1,30 +1,23 @@
-# Kulüp Sunucusu Altyapı Ödevi
+# Kulüp Sunucusu
 
-- **Öğrenci:** Enes Öztürk (`B251200050`)
-- **Ders:** Bilişim Sistemleri Altyapı Teknolojileri (Dr. Öğr. Üyesi Baran Kaynak)
-- **Ortam:** Windows 11 + WSL2 (Ubuntu)
-- **Atanan Port:** `8050`
-- **Depo:** https://github.com/enesozturk8/bsat-kulup-sunucu
+Enes Öztürk - Port: 8050
 
-## Tamamlanan Adımlar ve Kanıtlar
+## Adımlar
 
-| Adım | İşlem | Kanıt Dosyası |
-| :--- | :--- | :--- |
-| **Adım 1** | Sistem ve makine bilgilerinin toplanması | `kanitlar/1-makine.txt` |
-| **Adım 2** | `/srv/kulup` dizininin oluşturulması, `775` izin ve `kulup` grubu | `kanitlar/2-klasor.txt` |
-| **Adım 3** | Nginx kurulumu, port `8050` ve kök dizin `/srv/kulup` ayarı | `kanitlar/3-nginx.txt`, `kanitlar/3-nginx-ayar.txt` |
-| **Adım 4** | Durum panosu betiği (`duyuru.sh`) ve 5 dakikalık `cron` görevi | `kanitlar/4-duyuru.sh`, `kanitlar/4-cron.txt` |
-| **Adım 5** | `ss` ile port `8050` dinleme ve `curl -I` ile `HTTP 200 OK` kontrolü | `kanitlar/5-erisim.txt` |
-| **Adım 6** | Nginx `access.log`, `error.log` ve `systemd` günlüklerinin incelenmesi | `kanitlar/6-loglar.txt` |
-| **Adım 7** | `/srv/kulup` dizininin tarihli `.tar.gz` yedeğinin alınması | `kanitlar/7-yedek.txt`, `yedekler/kulup-2026-12-17.tar.gz` |
+Adım 1 (kanitlar/1-makine.txt): free, df, nproc ve ip ile makineye baktım. 7.6 GiB RAM, 1007G kök disk (%1 dolu), 20 çekirdek ve eth0 üstünde 172.18.72.64 IP adresi var.
 
-## Öne Çıkan Bulgular
+Adım 2 (kanitlar/2-klasor.txt): kulup grubunu açıp kendimi gruba ekledim. /srv/kulup klasörünün sahibini enes, grubunu kulup ve iznini 775 (drwxrwxr-x) yaptım.
 
-- Nginx servisi `0.0.0.0:8050` ve `[::]:8050` adreslerinde `LISTEN` durumunda çalışmaktadır.
-- `curl -I http://localhost:8050` isteği `HTTP/1.1 200 OK` (`Content-Length: 385`) yanıtı döndürmüş ve `access.log` dosyasına `curl/8.18.0` kaydı olarak düşmüştür.
-- `duyuru.sh` betiği `*/5 * * * *` cron zamanlamasıyla `/srv/kulup/index.html` dosyasını tarih ve sistem yükü bilgisiyle otomatik güncellemektedir.
-- `/srv/kulup` yedeği `kulup-2026-12-17.tar.gz` olarak alınmış ve arşiv bütünlüğü `tar -tzvf` ile doğrulanmıştır.
+Adım 3 (kanitlar/3-nginx.txt, 3-nginx-ayar.txt): Nginx kurup ayar dosyasında portu 8050, kök dizini /srv/kulup olarak değiştirdim. nginx -t ile kontrol edip yeniden başlattım ve açılışta başlayacak şekilde ayarladım.
 
-## Yapay Zekâ Kullanım Beyanı
+Adım 4 (duyuru.sh, duyurular.txt, kanitlar/4-cron.txt): duyurular.txt içindeki duyuruları /srv/kulup/index.html sayfasına yazan duyuru.sh betiğini hazırlayıp çalıştırma izni verdim. Betiği 5 dakikada bir çalışacak şekilde cron'a ekledim, sonradan 4. satırı ekleyip sayfanın kendi kendine güncellendiğini gördüm.
 
-Bu ödev sürecinde komutların açıklaması, hata ayıklama (SSH 443 portu yönlendirmesi ve WSL yapılandırması) ve `README.md` düzeni için yapay zekâ asistanından destek alınmıştır. Tüm komutlar kendi bilgisayarımda çalıştırılmış, çıktılar kontrol edilerek adım adım GitHub'a gönderilmiştir.
+Adım 5 (kanitlar/5-ag.txt): ss ve grep ile 8050 portunun dinlendiğini, curl -sI ile de 200 OK döndüğünü kontrol ettim. Windows tarayıcıdan localhost:8050 adresine girip sayfanın açıldığını gördüm.
+
+Adım 6 (kanitlar/6-gunluk.txt): journalctl ile nginx servis kaydının son 5 satırını ve access.log'un son 5 satırını aldım. Loglarda curl ve tarayıcı isteklerinin 200 ve 304 kodlarıyla düştüğüne baktım.
+
+Adım 7 (kanitlar/7-yedek.txt): Ev dizininde ~/yedek klasörü açıp /srv/kulup klasörünü kulup-2026-12-17.tar.gz olarak yedekledim, sonra tar -tzf ile içini açmadan listeledim.
+
+## Yapay zeka kullanımı
+
+Ödev sırasında SSH/WSL ayarlarında takıldığım yerlerde, komutları anlamada ve son kontrolde eksik dosya veya isim var mı diye bakarken yapay zekadan yardım aldım.

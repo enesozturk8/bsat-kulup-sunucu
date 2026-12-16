@@ -1,1 +1,2 @@
-*/5 * * * * /srv/kulup/duyuru.sh
+*/5 * * * * /home/enes/kulup-sunucu/duyuru.sh
+-rwxr-xr-x 1 enes enes 558 Dec 17 01:42 duyuru.sh

@@ -1,0 +1,4 @@
+5 Aralık: Tanışma ve dönem planı toplantısı
+12 Aralık: Terminal ve temel Linux çalışması
+19 Aralık: Git ve GitHub pratik oturumu
+26 Aralık: Dönem sonu değerlendirme buluşması
